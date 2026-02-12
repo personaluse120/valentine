@@ -1,0 +1,37 @@
+.heart {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: float 8s linear infinite;
+  opacity: 0.6;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -7px;
+  left: 0;
+}
+.heart::after {
+  left: -7px;
+  top: 0;
+}
+
+@keyframes float {
+  from {
+    bottom: -20px;
+  }
+  to {
+    bottom: 110%;
+  }
+}

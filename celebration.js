@@ -1,20 +1,41 @@
-const container = document.getElementById("hearts");
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerHTML = "❤";
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = 5 + Math.random() * 5 + "s";
-  heart.style.fontSize = 12 + Math.random() * 18 + "px";
+let confetti = [];
 
-  container.appendChild(heart);
-
-  setTimeout(() => {
-    heart.remove();
-  }, 10000);
+for (let i = 0; i < 150; i++) {
+  confetti.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 6 + 2,
+    d: Math.random() * 5 + 1,
+  });
 }
 
-// create hearts slowly
-setInterval(createHeart, 600);
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "red";
+
+  confetti.forEach((c) => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  updateConfetti();
+}
+
+function updateConfetti() {
+  confetti.forEach((c) => {
+    c.y += c.d;
+    if (c.y > canvas.height) {
+      c.y = 0;
+      c.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+setInterval(drawConfetti, 20);
